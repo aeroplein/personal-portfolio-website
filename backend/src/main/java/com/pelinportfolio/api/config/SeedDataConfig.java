@@ -38,15 +38,80 @@ public class SeedDataConfig {
     private List<Project> projects() {
         return List.of(
                 new Project(
+                        "trimly",
+                        "Trimly - Dependency Weight Analyzer",
+                        "Paste a public GitHub link and Trimly shows which npm dependencies could be removed, with the line of code that supports each finding. It parses the source with Babel without running it or calling npm install, and applies fixed rules so the same code always gets the same answer. It is a rebuild of the earlier Overengineering Detector: instead of scoring a stack picked by hand, it reads the repository. The interface is in Turkish.",
+                        List.of("Node.js", "Express", "Babel Parser", "JavaScript", "Static Analysis"),
+                        "https://github.com/aeroplein/trimly",
+                        "https://trimly-5gwt.onrender.com",
+                        "https://raw.githubusercontent.com/aeroplein/trimly/HEAD/public/preview.jpg",
+                        true,
+                        1,
+                        "Developer Tool",
+                        "Evidence over scores: every usage is shown with its file and line. The scope is deliberately narrow (the root package.json of public JavaScript and TypeScript repositories), and it does not judge architecture.",
+                        "soft-wisteria",
+                        "Backend & Systems",
+                        """
+                        // Engineering notes
+                        Input: public GitHub repository
+                        Analysis: source is parsed, never executed
+                        Verdicts: fixed rules, no AI
+                        Output: remove / review / needed, with code evidence"""
+                ),
+                new Project(
+                        "cozi-home",
+                        "Cozi Home - Multilingual E-Commerce Prototype",
+                        "A full-stack home and living store with a React storefront, an Express API, and persistent data. It covers catalog search, variants, cart, server-side price and stock checks, demo orders, and an admin panel for products, content in three languages, stock, and order status. A companion PySpark project experiments with card-fraud scoring on synthetic data.",
+                        List.of("TypeScript", "React", "Express", "SQLite", "PySpark"),
+                        "https://github.com/aeroplein/cozi-home-e-commerce",
+                        "https://cozi-home-e-commerce.onrender.com/",
+                        "https://raw.githubusercontent.com/aeroplein/cozi-home-e-commerce/HEAD/docs/screenshots/cozi-home.jpg",
+                        true,
+                        2,
+                        "Full-Stack Prototype",
+                        "Keeps prices, stock, and role checks on the server, with TOTP multi-factor authentication for the admin. It is a prototype: there is no real payment or shipping integration.",
+                        "ivory",
+                        "Full-Stack & Cloud",
+                        """
+                        // Engineering notes
+                        Storefront: React, Turkish / English / German
+                        API: validation, sessions, role checks
+                        Admin: password + TOTP
+                        Fraud experiment: PySpark on synthetic data
+                        Boundary: prototype, no real payments"""
+                ),
+                new Project(
+                        "bottle-cap-quality-control",
+                        "Vision-Based Bottle Cap Quality Control",
+                        "An interdisciplinary graduation project by Computer, Industrial, and Electrical-Electronics Engineering students. A camera inspects each bottle cap, a model decides whether it is intact or defective, and an Arduino-driven ramp sorts it. An infrared sensor triggers the capture, and a Streamlit operator panel records decisions, scores, and frames.",
+                        List.of("Python", "PyTorch", "Computer Vision", "Streamlit", "Arduino"),
+                        "https://github.com/aeroplein/bottle-cap-quality-control",
+                        null,
+                        "/projects/bottle-cap-quality-control.png",
+                        true,
+                        3,
+                        "Interdisciplinary Graduation Project",
+                        "Connects a vision model to physical hardware: sensor trigger, inference, and servo response. It is a laboratory prototype, and results from small or exploratory splits are not production accuracy.",
+                        "soft-blossom",
+                        "AI & Data Science",
+                        """
+                        # Inspection loop
+                        sensor = "TCRT5000 infrared trigger"
+                        model = "SuperSimpleNet anomaly detector"
+                        reply = 1 if intact else 0
+                        actuator = "Arduino servo ramp"
+                        scope = "laboratory prototype\""""
+                ),
+                new Project(
                         "auraboard",
                         "Aura Board - Full-Stack Collaborative Vision-Board App",
                         "Aura Board turns a familiar creative product into a real full-stack engineering problem: who owns a board, who can collaborate on it, and how is that state kept secure and persistent? Built with ASP.NET Core, PostgreSQL, Entity Framework Core, Vite, and vanilla JavaScript, it supports visual goal boards with draggable notes, quotes, and images. Owners control settings and invitations, while collaborators contribute to board content within clear permission boundaries.",
                         List.of("ASP.NET Core", "PostgreSQL", "EF Core", "Vite", "Vanilla JavaScript"),
                         "https://github.com/aeroplein/aura.board",
                         null,
-                        null,
+                        "/projects/auraboard.png",
                         true,
-                        1,
+                        4,
                         "Full-Stack Developer · Student Portfolio Project",
                         "HttpOnly cookie authentication, relational data modeling, server-side validation, EF Core migrations, permission-aware API design, and resilient local fallbacks for optional Gemini-assisted ideas and media features. Built with real authentication and data controls, but not presented as production SaaS.",
                         "soft-blossom",
@@ -66,9 +131,9 @@ public class SeedDataConfig {
                         List.of("Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "HTML5 Canvas"),
                         "https://github.com/aeroplein/CodeYourTree",
                         null,
-                        null,
+                        "/projects/codeyourtree.png",
                         false,
-                        4,
+                        7,
                         "Technical Software Project",
                         "Turns user progress and streak data into persistent, visible state while keeping authentication and progress-management responsibilities explicit.",
                         "ivory",
@@ -88,8 +153,8 @@ public class SeedDataConfig {
                         "https://github.com/aeroplein/SSH-Tunneling",
                         null,
                         null,
-                        true,
-                        2,
+                        false,
+                        5,
                         "Systems Engineering · Learning Project",
                         "Demonstrates systems programming, network state, concurrency, packet framing, and cryptographic boundaries. This is not the SSH protocol or a production security product; it is a learning system for understanding routing and the limits of unauthenticated key exchange.",
                         "soft-wisteria",
@@ -109,9 +174,9 @@ public class SeedDataConfig {
                         List.of("Python", "Scikit-learn", "XGBoost", "OpenCV", "NumPy", "Streamlit"),
                         "https://github.com/aeroplein/image-steganography-and-staganalysis",
                         null,
-                        null,
+                        "/projects/stegodetector.png",
                         false,
-                        5,
+                        8,
                         "Academic Team Project",
                         "Achieved 80% classification accuracy. Demonstrates applied machine learning, image processing, cybersecurity thinking, feature engineering, model evaluation, and diagnostic tooling. Presented as a portfolio-scale detection project, not a production security system.",
                         "soft-blossom",
@@ -125,6 +190,28 @@ public class SeedDataConfig {
                         scope = portfolio-scale detection project"""
                 ),
                 new Project(
+                        "breast-ultrasound-benchmark",
+                        "Breast Ultrasound Lesion Classification",
+                        "A data mining study on the public BUS-BRA dataset comparing classical machine learning on handcrafted shape and texture features with a convolutional neural network for benign versus malignant classification. All models share the same case-grouped 5-fold split, so two views of one lesion never land in both training and test.",
+                        List.of("Python", "Scikit-learn", "CNN", "SVM", "Medical Imaging"),
+                        "https://github.com/aeroplein/breast-ultrasound-ml-benchmark",
+                        null,
+                        null,
+                        false,
+                        9,
+                        "Academic Data Mining Study",
+                        "In the main comparison an RBF SVM had the highest mean fold ROC-AUC (0.914) across 1,875 images. Its features rely on expert lesion masks, and the study is not intended for clinical use.",
+                        "soft-wisteria",
+                        "AI & Data Science",
+                        """
+                        # Experiment design
+                        dataset = "BUS-BRA, 1,875 scans"
+                        split = "5-fold, stratified, grouped by case"
+                        models = ["Decision Tree", "RBF SVM", "CNN"]
+                        best_mean_auc = 0.914  # RBF SVM, uses expert masks
+                        scope = "academic, not clinical\""""
+                ),
+                new Project(
                         "generative-xai-adhd",
                         "Generative XAI for ADHD-EEG",
                         "A research-oriented PyTorch experiment exploring generative modeling and explainability questions in pediatric EEG analysis. The work centers on what would make an experiment interpretable: preprocessing, subject-level splits, baselines, reproducibility, explainability methods, and clearly stated limitations.",
@@ -133,7 +220,7 @@ public class SeedDataConfig {
                         null,
                         null,
                         false,
-                        6,
+                        10,
                         "Research-Oriented Implementation",
                         "Asks what evidence is required before a model output can be understood or trusted. It does not imply diagnosis, clinical validity, publication, or validated results.",
                         "ivory",
@@ -155,11 +242,11 @@ public class SeedDataConfig {
                         List.of("Node.js", "Express", "JavaScript", "PostgreSQL", "Rule-Based Scoring"),
                         "https://github.com/aeroplein/Overengineering-Detector",
                         null,
-                        null,
-                        true,
-                        3,
+                        "/projects/overengineering-detector.png",
+                        false,
+                        6,
                         "Backend & Architecture Implementation",
-                        "Analyses are ownership-filtered, related results are stored transactionally, and scoring thresholds are covered by tests. Demonstrates domain modeling, deterministic reasoning, authorization, testable thresholds, and product judgment.",
+                        "Analyses are ownership-filtered, related results are stored transactionally, and scoring thresholds are covered by tests. Demonstrates domain modeling, deterministic reasoning, authorization, testable thresholds, and product judgment. Later rebuilt as Trimly.",
                         "soft-wisteria",
                         "Backend & Systems",
                         """
@@ -179,7 +266,7 @@ public class SeedDataConfig {
                         null,
                         null,
                         false,
-                        7,
+                        11,
                         "Academic Team Project",
                         "Exposes the representation and data decisions that happen before a model produces an answer. No final accuracy metric is claimed.",
                         "soft-blossom",
@@ -199,9 +286,9 @@ public class SeedDataConfig {
                         List.of("JavaScript", "HTML5 Canvas", "Vite", "Tailwind CSS"),
                         "https://github.com/aeroplein/frantic-barista",
                         null,
-                        null,
+                        "/projects/frantic-barista.png",
                         false,
-                        8,
+                        12,
                         "Interaction Prototype",
                         "Translates internal ingredient state into an immediate visual representation while stating the prototype boundary clearly.",
                         "soft-blossom",
@@ -220,9 +307,9 @@ public class SeedDataConfig {
                         List.of("Java", "Swing", "FlatLaf", "File Persistence", "MVC"),
                         "https://github.com/aeroplein/university-automation-system",
                         null,
-                        null,
+                        "/projects/university-automation-system.png",
                         false,
-                        9,
+                        13,
                         "Academic Desktop Application",
                         "Makes role boundaries and academic workflows explicit through separate dashboards, validation rules, and immediately persisted records. Its file-based storage and local credential model keep the scope clearly educational rather than production-grade.",
                         "ivory",
@@ -245,7 +332,7 @@ public class SeedDataConfig {
                         null,
                         null,
                         false,
-                        10,
+                        14,
                         "Machine Learning Project",
                         "The repository reports 97.81% test accuracy after 10 epochs with a batch size of 128. Demonstrates preprocessing, model construction, evaluation, and diagnostic plotting while remaining a baseline MLP rather than an image-specific CNN.",
                         "soft-wisteria",
@@ -268,7 +355,7 @@ public class SeedDataConfig {
                         null,
                         null,
                         false,
-                        11,
+                        15,
                         "Machine Learning Experiment",
                         "The repository reports approximately 99.6% accuracy on one split, with six positive examples in the displayed test report. I present it as practice in missing-data handling, class imbalance, ensemble evaluation, and limitation-aware reporting—not as a clinically validated model.",
                         "soft-blossom",

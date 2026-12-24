@@ -16,24 +16,6 @@ export default function AwardsSection() {
   };
 
   return (
-    <section id="achievements" className="py-24 bg-soft-wisteria relative overflow-hidden">
-      {/* Background elegant details */}
-      <div className="absolute top-1/2 left-1/4 w-72 h-72 rounded-full bg-soft-blossom/10 blur-3xl pointer-events-none" />
-      <div className="absolute -right-24 bottom-10 w-96 h-96 rounded-full bg-bright-lavender/15 blur-2xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold">
-            05 / Academic Laudations
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum mt-2">
-            Laurels & <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">Achievements</span>
-          </h2>
-          <div className="w-16 h-1 bg-petal-pink mt-4 rounded-full mx-auto" />
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto">
           {achievements.map((ach, index) => (
             <motion.div
@@ -81,8 +63,6 @@ export default function AwardsSection() {
             </motion.div>
           ))}
         </div>
-      </div>
-    </section>
   );
 }
 

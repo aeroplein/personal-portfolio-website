@@ -11,6 +11,7 @@ export interface Project {
   role: string;
   github?: string;
   demo?: string;
+  image?: string;
   takeaway: string;
   cardColor: 'ivory' | 'soft-wisteria' | 'soft-blossom';
   category: string;

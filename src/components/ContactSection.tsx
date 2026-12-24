@@ -60,7 +60,7 @@ export default function ContactSection() {
           {/* Left: Contact Info & Philosophy */}
           <div className="lg:col-span-5 space-y-6">
             <span className="font-mono text-xs uppercase tracking-widest text-[#DEAFC2] font-semibold block">
-              08 / Connection
+              07 / Connection
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivory-neutral">
               Building something whose behavior <span className="font-script text-[#DEAFC2] text-4xl sm:text-5xl italic font-normal lowercase block sm:inline">needs to be understood?</span>

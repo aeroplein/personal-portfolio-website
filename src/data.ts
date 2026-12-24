@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -7,12 +7,68 @@ import { Project, TimelineEvent, SkillCategory, Achievement, ResearchInterest, J
 
 export const projects: Project[] = [
   {
+    id: 'trimly',
+    title: 'Trimly - Dependency Weight Analyzer',
+    description: 'Paste a public GitHub link and Trimly shows which npm dependencies could be removed, with the line of code that supports each finding. It parses the source with Babel without running it or calling npm install, and applies fixed rules so the same code always gets the same answer. It is a rebuild of the earlier Overengineering Detector: instead of scoring a stack picked by hand, it reads the repository. The interface is in Turkish.',
+    tags: ['Node.js', 'Express', 'Babel Parser', 'JavaScript', 'Static Analysis'],
+    role: 'Developer Tool',
+    github: 'https://github.com/aeroplein/trimly',
+    demo: 'https://trimly-5gwt.onrender.com',
+    image: 'https://raw.githubusercontent.com/aeroplein/trimly/HEAD/public/preview.jpg',
+    takeaway: 'Evidence over scores: every usage is shown with its file and line. The scope is deliberately narrow (the root package.json of public JavaScript and TypeScript repositories), and it does not judge architecture.',
+    cardColor: 'soft-wisteria',
+    category: 'Backend & Systems',
+    snippet: `// Engineering notes
+Input: public GitHub repository
+Analysis: source is parsed, never executed
+Verdicts: fixed rules, no AI
+Output: remove / review / needed, with code evidence`
+  },
+  {
+    id: 'cozi-home',
+    title: 'Cozi Home - Multilingual E-Commerce Prototype',
+    description: 'A full-stack home and living store with a React storefront, an Express API, and persistent data. It covers catalog search, variants, cart, server-side price and stock checks, demo orders, and an admin panel for products, content in three languages, stock, and order status. A companion PySpark project experiments with card-fraud scoring on synthetic data.',
+    tags: ['TypeScript', 'React', 'Express', 'SQLite', 'PySpark'],
+    role: 'Full-Stack Prototype',
+    github: 'https://github.com/aeroplein/cozi-home-e-commerce',
+    demo: 'https://cozi-home-e-commerce.onrender.com/',
+    image: 'https://raw.githubusercontent.com/aeroplein/cozi-home-e-commerce/HEAD/docs/screenshots/cozi-home.jpg',
+    takeaway: 'Keeps prices, stock, and role checks on the server, with TOTP multi-factor authentication for the admin. It is a prototype: there is no real payment or shipping integration.',
+    cardColor: 'ivory',
+    category: 'Full-Stack & Cloud',
+    snippet: `// Engineering notes
+Storefront: React, Turkish / English / German
+API: validation, sessions, role checks
+Admin: password + TOTP
+Fraud experiment: PySpark on synthetic data
+Boundary: prototype, no real payments`
+  },
+  {
+    id: 'bottle-cap-quality-control',
+    title: 'Vision-Based Bottle Cap Quality Control',
+    description: 'An interdisciplinary graduation project by Computer, Industrial, and Electrical-Electronics Engineering students. A camera inspects each bottle cap, a model decides whether it is intact or defective, and an Arduino-driven ramp sorts it. An infrared sensor triggers the capture, and a Streamlit operator panel records decisions, scores, and frames.',
+    tags: ['Python', 'PyTorch', 'Computer Vision', 'Streamlit', 'Arduino'],
+    role: 'Interdisciplinary Graduation Project',
+    github: 'https://github.com/aeroplein/bottle-cap-quality-control',
+    image: '/projects/bottle-cap-quality-control.png',
+    takeaway: 'Connects a vision model to physical hardware: sensor trigger, inference, and servo response. It is a laboratory prototype, and results from small or exploratory splits are not production accuracy.',
+    cardColor: 'soft-blossom',
+    category: 'AI & Data Science',
+    snippet: `# Inspection loop
+sensor = "TCRT5000 infrared trigger"
+model = "SuperSimpleNet anomaly detector"
+reply = 1 if intact else 0
+actuator = "Arduino servo ramp"
+scope = "laboratory prototype"`
+  },
+  {
     id: 'auraboard',
     title: 'Aura Board - Full-Stack Collaborative Vision-Board App',
     description: 'Aura Board turns a familiar creative product into a real full-stack engineering problem: who owns a board, who can collaborate on it, and how is that state kept secure and persistent? Built with ASP.NET Core, PostgreSQL, Entity Framework Core, Vite, and vanilla JavaScript, it supports visual goal boards with draggable notes, quotes, and images. Owners control settings and invitations, while collaborators contribute to board content within clear permission boundaries.',
     tags: ['ASP.NET Core', 'PostgreSQL', 'EF Core', 'Vite', 'Vanilla JavaScript'],
     role: 'Full-Stack Developer · Student Portfolio Project',
     github: 'https://github.com/aeroplein/aura.board',
+    image: '/projects/auraboard.png',
     takeaway: 'HttpOnly cookie authentication, relational data modeling, server-side validation, EF Core migrations, permission-aware API design, and resilient local fallbacks for optional Gemini-assisted ideas and media features. Built with real authentication and data controls, but not presented as production SaaS.',
     cardColor: 'soft-blossom',
     category: 'Full-Stack & Cloud',
@@ -47,7 +103,8 @@ Boundary: learning simulation, not the SSH protocol`
     tags: ['Node.js', 'Express', 'JavaScript', 'PostgreSQL', 'Rule-Based Scoring'],
     role: 'Backend & Architecture Implementation',
     github: 'https://github.com/aeroplein/Overengineering-Detector',
-    takeaway: 'Analyses are ownership-filtered, related results are stored transactionally, and scoring thresholds are covered by tests. Demonstrates domain modeling, deterministic reasoning, authorization, testable thresholds, and product judgment.',
+    image: '/projects/overengineering-detector.png',
+    takeaway: 'Analyses are ownership-filtered, related results are stored transactionally, and scoring thresholds are covered by tests. Demonstrates domain modeling, deterministic reasoning, authorization, testable thresholds, and product judgment. Later rebuilt as Trimly.',
     cardColor: 'soft-wisteria',
     category: 'Backend & Systems',
     snippet: `// Engineering notes
@@ -64,6 +121,7 @@ Evaluation: test-covered thresholds`
     tags: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'HTML5 Canvas'],
     role: 'Technical Software Project',
     github: 'https://github.com/aeroplein/CodeYourTree',
+    image: '/projects/codeyourtree.png',
     takeaway: 'Turns user progress and streak data into persistent, visible state while keeping authentication and progress-management responsibilities explicit.',
     cardColor: 'ivory',
     category: 'Full-Stack & Cloud',
@@ -80,6 +138,7 @@ Visualization: streak tracking with HTML5 Canvas`
     tags: ['Python', 'Scikit-learn', 'XGBoost', 'OpenCV', 'NumPy', 'Streamlit'],
     role: 'Academic Team Project',
     github: 'https://github.com/aeroplein/image-steganography-and-staganalysis',
+    image: '/projects/stegodetector.png',
     takeaway: 'Achieved 80% classification accuracy. Demonstrates applied machine learning, image processing, cybersecurity thinking, feature engineering, model evaluation, and diagnostic tooling. Presented as a portfolio-scale detection project, not a production security system.',
     cardColor: 'soft-blossom',
     category: 'AI & Data Science',
@@ -89,6 +148,23 @@ ensemble = "XGBoost + Random Forest"
 inspection = "Streamlit diagnostics"
 classification_accuracy = "80%"
 scope = portfolio-scale detection project`
+  },
+  {
+    id: 'breast-ultrasound-benchmark',
+    title: 'Breast Ultrasound Lesion Classification',
+    description: 'A data mining study on the public BUS-BRA dataset comparing classical machine learning on handcrafted shape and texture features with a convolutional neural network for benign versus malignant classification. All models share the same case-grouped 5-fold split, so two views of one lesion never land in both training and test.',
+    tags: ['Python', 'Scikit-learn', 'CNN', 'SVM', 'Medical Imaging'],
+    role: 'Academic Data Mining Study',
+    github: 'https://github.com/aeroplein/breast-ultrasound-ml-benchmark',
+    takeaway: 'In the main comparison an RBF SVM had the highest mean fold ROC-AUC (0.914) across 1,875 images. Its features rely on expert lesion masks, and the study is not intended for clinical use.',
+    cardColor: 'soft-wisteria',
+    category: 'AI & Data Science',
+    snippet: `# Experiment design
+dataset = "BUS-BRA, 1,875 scans"
+split = "5-fold, stratified, grouped by case"
+models = ["Decision Tree", "RBF SVM", "CNN"]
+best_mean_auc = 0.914  # RBF SVM, uses expert masks
+scope = "academic, not clinical"`
   },
   {
     id: 'generative-xai-adhd',
@@ -133,6 +209,7 @@ status = final reproducible evaluation in progress`
     tags: ['JavaScript', 'HTML5 Canvas', 'Vite', 'Tailwind CSS'],
     role: 'Interaction Prototype',
     github: 'https://github.com/aeroplein/frantic-barista',
+    image: '/projects/frantic-barista.png',
     takeaway: 'Translates internal ingredient state into an immediate visual representation while stating the prototype boundary clearly.',
     cardColor: 'soft-blossom',
     category: 'Interactive Apps',
@@ -149,6 +226,7 @@ Boundary: complete game loop and customer system not yet present`
     tags: ['Java', 'Swing', 'FlatLaf', 'File Persistence', 'MVC'],
     role: 'Academic Desktop Application',
     github: 'https://github.com/aeroplein/university-automation-system',
+    image: '/projects/university-automation-system.png',
     takeaway: 'Makes role boundaries and academic workflows explicit through separate dashboards, validation rules, and immediately persisted records. Its file-based storage and local credential model keep the scope clearly educational rather than production-grade.',
     cardColor: 'ivory',
     category: 'Software Systems',

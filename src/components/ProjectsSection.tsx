@@ -9,8 +9,12 @@ import { FolderGit2, ExternalLink, Terminal, ChevronDown, ChevronUp, Cpu, Flame,
 import { projects } from '../data';
 import { Project } from '../types';
 import { getProjects, hasPortfolioApi } from '../api/portfolioApi';
+import SectionToggle from './SectionToggle';
+
+const FEATURED_COUNT = 4;
 
 export default function ProjectsSection() {
+  const [view, setView] = useState<'featured' | 'all'>('featured');
   const [filter, setFilter] = useState<string>('all');
   const [expandedCode, setExpandedCode] = useState<string | null>(null);
   const [projectItems, setProjectItems] = useState<Project[]>(projects);
@@ -25,9 +29,10 @@ export default function ProjectsSection() {
       });
   }, []);
 
-  const filteredProjects = projectItems.filter(
-    (p) => filter === 'all' || p.category === filter
-  );
+  const filteredProjects =
+    view === 'featured'
+      ? projectItems.slice(0, FEATURED_COUNT)
+      : projectItems.filter((p) => filter === 'all' || p.category === filter);
 
   const categories = [
     { label: 'All Projects', value: 'all' },
@@ -70,7 +75,7 @@ export default function ProjectsSection() {
         {/* Editorial Header */}
         <div className="text-center mb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold">
-            02 / Engineering Notebook
+            03 / Engineering Notebook
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum mt-2">
             Featured <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">Creations</span>
@@ -81,7 +86,20 @@ export default function ProjectsSection() {
           <div className="w-16 h-1 bg-petal-pink mt-4 rounded-full mx-auto" />
         </div>
 
+        <SectionToggle
+          options={[
+            { label: 'Featured', value: 'featured' },
+            { label: `All (${projectItems.length})`, value: 'all' },
+          ]}
+          value={view}
+          onChange={(next) => {
+            setView(next);
+            setExpandedCode(null);
+          }}
+        />
+
         {/* Custom Magazine Category Filter Tabs */}
+        {view === 'all' && (
         <div className="flex flex-wrap justify-center gap-3 mb-16">
           {categories.map((cat) => (
             <button
@@ -100,6 +118,7 @@ export default function ProjectsSection() {
             </button>
           ))}
         </div>
+        )}
 
         {/* Projects Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -215,6 +234,21 @@ export default function ProjectsSection() {
 
                       {/* Right: Code Block Visualizer Panel */}
                       <div className="lg:col-span-5 h-full flex flex-col justify-stretch">
+                        {project.image && !isCodeOpen ? (
+                          <a
+                            href={project.image}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block aspect-[16/10] overflow-hidden rounded-xl border border-mulberry/20 bg-deep-plum shadow-inner"
+                          >
+                            <img
+                              src={project.image}
+                              alt={`${project.title} preview`}
+                              loading="lazy"
+                              className="h-full w-full object-contain"
+                            />
+                          </a>
+                        ) : (
                         <div className="bg-deep-plum text-ivory rounded-xl p-5 border border-mulberry/80 h-full min-h-[220px] flex flex-col shadow-inner relative justify-between">
                           <div className="absolute top-2 right-2 flex gap-1">
                             <span className="w-2 h-2 rounded-full bg-soft-blossom" />
@@ -242,6 +276,7 @@ export default function ProjectsSection() {
                             <span>Line 15 • Col 4</span>
                           </div>
                         </div>
+                        )}
                       </div>
 
                     </div>

@@ -3,12 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, Calendar, Star, Sparkles, CheckCircle2 } from 'lucide-react';
 import { timelineEvents } from '../data';
+import AwardsSection from './AwardsSection';
+import SectionToggle from './SectionToggle';
+
+type JourneyView = 'experience' | 'education' | 'awards';
 
 export default function JourneyTimeline() {
-  
+  const [view, setView] = useState<JourneyView>('experience');
+  const visibleEvents = timelineEvents.filter((event) =>
+    view === 'education' ? event.type === 'education' : event.type !== 'education'
+  );
+
   const getIcon = (type: 'education' | 'experience' | 'milestone') => {
     switch (type) {
       case 'education':
@@ -33,21 +42,33 @@ export default function JourneyTimeline() {
         {/* Editorial Title */}
         <div className="text-center mb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold">
-            04 / Project Leadership &amp; Education
+            02 / Experience, Education &amp; Awards
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum mt-2">
             Decisions into <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">delivery</span>
           </h2>
           <p className="font-sans text-sm text-mulberry/80 mt-2 max-w-xl mx-auto">
-            Academic leadership and technical contribution, followed by the foundation behind the work.
+            Leadership and technical contribution, the foundation behind the work, and recognition along the way.
           </p>
           <div className="w-16 h-1 bg-petal-pink mt-4 rounded-full mx-auto" />
         </div>
 
-        {/* Vertical Timeline Wrapper */}
+        <SectionToggle<JourneyView>
+          options={[
+            { label: 'Experience', value: 'experience' },
+            { label: 'Education', value: 'education' },
+            { label: 'Awards', value: 'awards' },
+          ]}
+          value={view}
+          onChange={setView}
+        />
+
+        {view === 'awards' ? (
+          <AwardsSection />
+        ) : (
         <div className="relative border-l border-thistle/50 max-w-4xl mx-auto pl-6 sm:pl-10 space-y-12">
           
-          {timelineEvents.map((event, index) => (
+          {visibleEvents.map((event, index) => (
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -107,6 +128,7 @@ export default function JourneyTimeline() {
             </motion.div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

@@ -44,11 +44,15 @@ class PortfolioApplicationTests {
         assertThat(projectService.findAll())
                 .extracting(project -> project.id())
                 .containsExactly(
+                        "trimly",
+                        "cozi-home",
+                        "bottle-cap-quality-control",
                         "auraboard",
                         "sshtunneling",
                         "overengineering-detector",
                         "codeyourtree",
                         "stegodetector",
+                        "breast-ultrasound-benchmark",
                         "generative-xai-adhd",
                         "music-genre-detection",
                         "frantic-barista",

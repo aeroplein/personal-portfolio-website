@@ -48,7 +48,7 @@ export default function InterestsSection() {
           {/* Left: Philosophy block and magazine callout */}
           <div className="lg:col-span-5 space-y-6">
             <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold block">
-              07 / Academic Inquiry
+              06 / Academic Inquiry
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum leading-tight">
               Research & Future <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">Endeavors</span>
