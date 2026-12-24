@@ -23,9 +23,9 @@ public class SeedDataConfig {
             ResearchItemRepository researchItemRepository
     ) {
         return args -> {
-            if (projectRepository.count() == 0) {
-                projectRepository.saveAll(projects());
-            }
+            // This file is the only source of project content, so a persistent
+            // database has to pick up edits on every start, not just the first.
+            projectRepository.saveAll(projects());
             if (skillRepository.count() == 0) {
                 skillRepository.saveAll(skills());
             }
