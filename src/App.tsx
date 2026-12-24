@@ -11,7 +11,6 @@ import AboutSection from './components/AboutSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import JourneyTimeline from './components/JourneyTimeline';
-import AwardsSection from './components/AwardsSection';
 import JournalSection from './components/JournalSection';
 import InterestsSection from './components/InterestsSection';
 import ContactSection from './components/ContactSection';
@@ -129,27 +128,7 @@ export default function App() {
           <AboutSection />
         </motion.div>
 
-        {/* Section 3: Engineering Notebook / Projects */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.8 }}
-        >
-          <ProjectsSection />
-        </motion.div>
-
-        {/* Section 4: Tooling & Dynamic RAM state checks */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.8 }}
-        >
-          <SkillsSection />
-        </motion.div>
-
-        {/* Section 5: Experience Schedule */}
+        {/* Section 3: Experience, Education & Awards */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -159,17 +138,27 @@ export default function App() {
           <JourneyTimeline />
         </motion.div>
 
-        {/* Section 6: Laurels & Honors */}
+        {/* Section 4: Engineering Notebook / Projects */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-120px' }}
           transition={{ duration: 0.8 }}
         >
-          <AwardsSection />
+          <ProjectsSection />
         </motion.div>
 
-        {/* Section 7: Journal / Writing Notes */}
+        {/* Section 5: Tooling & Dynamic RAM state checks */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: '-120px' }}
+          transition={{ duration: 0.8 }}
+        >
+          <SkillsSection />
+        </motion.div>
+
+        {/* Section 6: Journal / Writing Notes */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

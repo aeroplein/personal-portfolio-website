@@ -10,6 +10,7 @@ type ProjectApiResponse = {
   techStack: string[];
   githubUrl?: string | null;
   liveUrl?: string | null;
+  imageUrl?: string | null;
   role: string;
   takeaway: string;
   cardColor: Project['cardColor'];
@@ -88,6 +89,7 @@ function toProject(response: ProjectApiResponse): Project {
     role: response.role,
     github: response.githubUrl ?? undefined,
     demo: response.liveUrl ?? undefined,
+    image: response.imageUrl ?? undefined,
     takeaway: response.takeaway,
     cardColor: response.cardColor,
     category: response.category,

@@ -21,7 +21,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       setScrolled(window.scrollY > 20);
 
       // Simple active link calculation
-      const sections = ['home', 'about', 'projects', 'skills', 'journey', 'achievements', 'journal', 'contact'];
+      const sections = ['home', 'about', 'journey', 'projects', 'skills', 'journal', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -40,10 +40,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
   const navItems = [
     { label: 'About', id: 'about' },
+    { label: 'Journey', id: 'journey' },
     { label: 'Projects', id: 'projects' },
     { label: 'Skills', id: 'skills' },
-    { label: 'Journey', id: 'journey' },
-    { label: 'Achievements', id: 'achievements' },
     { label: 'Journal', id: 'journal' },
     { label: 'Contact', id: 'contact' },
   ];

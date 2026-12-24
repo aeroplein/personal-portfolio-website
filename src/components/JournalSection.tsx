@@ -17,7 +17,7 @@ export default function JournalSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
             <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold block">
-              06 / Journal
+              05 / Journal
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum leading-tight">
               Notes from my <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">digital desk</span>

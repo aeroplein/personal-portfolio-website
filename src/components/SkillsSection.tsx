@@ -187,7 +187,7 @@ export default function SkillsSection() {
         {/* Editorial Section Header */}
         <div className="text-center md:text-left mb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-petal-pink font-semibold">
-            03 / Tooling & Logic
+            04 / Tooling & Logic
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-plum mt-2">
             Technical <span className="font-script text-petal-pink text-4xl sm:text-5xl italic font-normal">Syllabus</span>
