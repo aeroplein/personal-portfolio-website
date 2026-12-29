@@ -89,7 +89,7 @@ export default function JournalSection() {
               return entry.slug ? (
                 <motion.a
                   key={entry.id}
-                  href={`#/journal/${entry.slug}`}
+                  href={`/journal/${entry.slug}`}
                   aria-label={`Read ${entry.title}`}
                   {...motionProps}
                   className={`${cardClassName} hover:border-petal-pink/35 sticker-shadow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petal-pink focus-visible:ring-offset-4 focus-visible:ring-offset-ivory`}

@@ -16,15 +16,14 @@ import InterestsSection from './components/InterestsSection';
 import ContactSection from './components/ContactSection';
 import JournalEntryPage from './components/JournalEntryPage';
 import { journalEntries } from './data';
-
-const PORTFOLIO_TITLE = 'Pelin Zeynep Kaya Portfolio';
+import { getPageMeta } from './seo';
 
 function readHash() {
-  return window.location.hash || '#home';
+  return (typeof window !== 'undefined' && window.location.hash) || '#home';
 }
 
-function getJournalSlug(hash: string) {
-  const match = /^#\/journal\/([^/]+)$/.exec(hash);
+function getJournalSlug(path: string) {
+  const match = /^\/journal\/([^/]+?)\/?$/.exec(path);
   if (!match) return null;
 
   try {
@@ -34,9 +33,13 @@ function getJournalSlug(hash: string) {
   }
 }
 
-export default function App() {
+interface AppProps {
+  path?: string;
+}
+
+export default function App({ path = window.location.pathname }: AppProps) {
   const [location, setLocation] = useState(() => ({ hash: readHash(), isInitial: true }));
-  const journalSlug = getJournalSlug(location.hash);
+  const journalSlug = getJournalSlug(path);
   const articleEntry = journalSlug
     ? journalEntries.find((entry) => entry.slug === journalSlug)
     : undefined;
@@ -52,14 +55,13 @@ export default function App() {
 
   useEffect(() => {
     if (journalSlug !== null && !articleEntry) {
-      window.history.replaceState(null, '', '#journal');
-      setLocation((current) => ({ hash: '#journal', isInitial: current.isInitial }));
+      window.location.replace('/#journal');
     }
   }, [articleEntry, journalSlug]);
 
   useEffect(() => {
-    document.title = articleEntry ? `${articleEntry.title} | Pelin Zeynep Kaya` : PORTFOLIO_TITLE;
-  }, [articleEntry]);
+    document.title = getPageMeta(path).title;
+  }, [path]);
 
   useEffect(() => {
     if (journalSlug !== null || articleEntry) return;
@@ -79,7 +81,7 @@ export default function App() {
 
   const handleNavigate = (sectionId: string) => {
     if (articleEntry || journalSlug !== null) {
-      window.location.hash = sectionId;
+      window.location.assign(`/#${sectionId}`);
       return;
     }
 
