@@ -33,7 +33,7 @@ export default function JournalEntryPage({ entry }: JournalEntryPageProps) {
       <div className="relative z-10 mx-auto max-w-3xl px-6">
         <nav aria-label="Journal navigation" className="mb-10">
           <a
-            href="#journal"
+            href="/#journal"
             className="inline-flex items-center gap-2 rounded-full border border-thistle/50 bg-ivory px-4 py-2 font-serif text-sm font-semibold text-deep-plum shadow-xs transition-all hover:-translate-y-0.5 hover:border-petal-pink/45 hover:text-rose-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petal-pink focus-visible:ring-offset-4 focus-visible:ring-offset-lilac-mist"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -113,7 +113,7 @@ export default function JournalEntryPage({ entry }: JournalEntryPageProps) {
 
         <nav aria-label="Journal navigation" className="mt-16 border-t border-thistle/40 pt-10">
           <a
-            href="#journal"
+            href="/#journal"
             className="inline-flex items-center gap-2 rounded-full bg-mulberry px-5 py-3 font-serif text-sm font-semibold text-ivory shadow-xs transition-all hover:-translate-y-0.5 hover:bg-rose-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petal-pink focus-visible:ring-offset-4 focus-visible:ring-offset-lilac-mist"
           >
             <ArrowLeft className="h-4 w-4" />
