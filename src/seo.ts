@@ -3,9 +3,9 @@ import type { JournalEntry } from './types';
 
 export const SITE_URL = 'https://pelinzeynepkaya.com';
 const AUTHOR = 'Pelin Zeynep Kaya';
-const HOME_TITLE = `${AUTHOR} — Backend, Systems & ML Portfolio`;
+const HOME_TITLE = `${AUTHOR} — Final-Year Computer Engineering Student`;
 const HOME_DESCRIPTION =
-  'Computer engineering portfolio of Pelin Zeynep Kaya: backend engineering, systems programming, developer tools and applied machine learning projects.';
+  'Pelin Zeynep Kaya, final-year computer engineering student. Backend, systems programming, developer tools and machine learning projects.';
 
 const person = {
   '@type': 'Person',
